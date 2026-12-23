@@ -1,8 +1,17 @@
 # Miata Maintenance Skill
 
-Ask an AI assistant a Mazda MX-5 Miata question and get a citation you can check in the manual. The **`miata-manual`** skill helps the assistant match the year, market and equipment, read the relevant page and flag details it can't verify.
+Find a maintenance interval, identify the right fastener, or trace a wiring fault on an early Mazda MX-5 Miata. **`miata-manual`** includes [44 offline Markdown guides](skills/miata-manual/references/README.md) organized by job and model year. Each guide points back to specific pages in a Mazda publication.
 
-Use a PDF, a photo of a page, a local Markdown library or an accessible online manual. **No manuals are bundled.** The basic workflow needs no scripts, API key, database or particular AI provider.
+| Car and source | Examples |
+| --- | --- |
+| **1990 NA** · Workshop manual | [Service intervals](skills/miata-manual/references/1990/maintenance-schedules.md), [oil and filter changes](skills/miata-manual/references/1990/engine-oil.md), [clutch checks](skills/miata-manual/references/1990/clutch-and-transmission.md) |
+| **1999 NB** · Workshop manual | [Crank pulley fasteners](skills/miata-manual/references/1999/engine-mechanical.md), [diagnostic codes](skills/miata-manual/references/1999/trouble-codes.md), [coolant service](skills/miata-manual/references/1999/oil-and-cooling.md) |
+| **2000 NB** · Wiring book | [Reading a connector drawing](skills/miata-manual/references/2000/reading-wiring.md), [starting circuit](skills/miata-manual/references/2000/engine-and-chassis.md), [fog lights and switches](skills/miata-manual/references/2000/lights-and-accessories.md) |
+| **2004 NB** · Owner's manual | [Standard vs. MAZDASPEED schedules](skills/miata-manual/references/2004/maintenance-schedules.md), [fuses](skills/miata-manual/references/2004/battery-fuses-and-lights.md), [tires and wheels](skills/miata-manual/references/2004/wheels-and-tires.md) |
+
+Also included are a [1990 US parts lookup](skills/miata-manual/references/1990/parts-catalog.md) and a [guide to Mazda's service bulletins on fluid flushes and other add-ons](skills/miata-manual/references/maintenance/service-offers.md).
+
+Browse all 300 topic sections under [`skills/miata-manual/references/`](skills/miata-manual/references/). These are selected community explanations for the editions listed. Other model years, markets, modifications and equipment can change the answer. For topics outside this coverage, supply the applicable manual or see the [source guide](skills/miata-manual/references/sources.md).
 
 ## Install
 
@@ -16,19 +25,21 @@ Choose your agent if prompted. Add `-g` for a user-wide installation. To preview
 
 **Manual install** works with any harness that loads [Agent Skills](https://agentskills.io/specification). [Download the ZIP](https://github.com/christopherarter/miata-maintenance-skill/archive/refs/heads/main.zip) and extract it, or clone this repository. Copy the entire [`skills/miata-manual`](skills/miata-manual) folder into your harness's skills directory. The resulting path should end in `miata-manual/SKILL.md`. Keep `references/`, `scripts/` and `LICENSE` alongside it.
 
-Reload skills or start a new session if needed. If your assistant doesn't support skill installation, give it [SKILL.md](skills/miata-manual/SKILL.md) and the [source guide](skills/miata-manual/references/sources.md) as instructions for the conversation.
+Reload skills or start a new session if needed. An assistant without a skills installer can use [SKILL.md](skills/miata-manual/SKILL.md) and the [topic index](skills/miata-manual/references/README.md) directly. Give it access to the extracted folder, or attach the matching Markdown guide from the index.
 
 ## Try it
 
-Attach [Mazda's 2004 MX-5 owner's manual](https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2004/mx-5/2004-mx-5-owners-manual.pdf) to a conversation and try this prompt. If your assistant can open links, you can give it the URL directly.
+Start a new session and try one of these prompts. The guides work without a PDF, network access, Python or a database.
 
-> Use miata-manual. Where is the fuel door release on a US 2004 MX-5? Cite the printed page and the PDF page.
+> Use miata-manual offline. Where is the fuel door release on a US 2004 MX-5? Cite the printed page and the PDF page.
 
-You should be able to check the answer on [printed page 3-16, PDF page 55](https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2004/mx-5/2004-mx-5-owners-manual.pdf#page=55). If the assistant can't read the source, it should ask for the page.
+The answer should point to the [keys and refueling guide](skills/miata-manual/references/2004/keys-and-refueling.md) and [printed page 3-16, PDF page 55](https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2004/mx-5/2004-mx-5-owners-manual.pdf#page=55).
 
-For your own car, start with the [source guide](skills/miata-manual/references/sources.md). Include the year, market and any relevant equipment or driving conditions.
+> My 1999 US Miata mostly makes short trips. Which schedule applies, and how often should I change the oil?
 
-> My 1999 US Miata mostly makes short trips. Using my attached workshop manual, which maintenance schedule applies and where does it say that?
+> My 2000 Miata has cruise control. Which connector should I look for on the fog light switch diagram?
+
+> The shop quoted a transmission flush. What does Mazda's guidance say, and does the bulletin cover my model year?
 
 Only share material you have permission to share. For private documents, check how your assistant handles files before attaching them.
 
@@ -36,7 +47,16 @@ Only share material you have permission to share. For private documents, check h
 
 Run these examples from the installed `miata-manual` folder with Python 3.7 or later. Substitute your Python launcher (such as `py -3` on Windows) and your own paths.
 
-**Search a PDF.** If you have Python 3 and Poppler's `pdftotext` on your PATH, save the example PDF as `owners.pdf` outside this repository and supply its path.
+**Search the included guides.** Use a few keywords. The command prints the guide, line number and section heading for each match. Read the whole section for conditions and source pages. Omit the year for bulletins and cross-year lookups.
+
+```sh
+python3 scripts/manual.py index
+python3 scripts/manual.py find "crank pulley" --year 1999
+python3 scripts/manual.py find "fuel door" --year 2004
+python3 scripts/manual.py find "transmission flush"
+```
+
+**Search your own PDF.** If you have Poppler's `pdftotext` on your PATH, supply the path to a searchable PDF.
 
 ```sh
 python3 scripts/manual.py search "/path/to/owners.pdf" "fuel-filler lid release"
@@ -50,9 +70,19 @@ The helper prints matching PDF page links without saving extracted text. Search 
 MIATA_MANUAL_ROOT="/path/to/library" python3 scripts/manual.py index
 ```
 
-The command prints the contents file's path. Without the variable, it also checks the skill's parent directories. A file-only assistant can read the contents file directly.
+Without the variable, `index` checks the skill's parent directories for an existing library, then defaults to the included topic index. The `find` command always searches the included guides.
 
 **Existing hybrid reader users** can still use `python3 scripts/manual.py hybrid "Where is the fuel door release?" --year 2004`. This executes code from the project explicitly selected by `MIATA_MANUAL_ROOT`. Only point it at a trusted installation with its own `manual_hub` environment, models and `markdown-v13` index. These separate components are optional and aren't distributed here.
+
+## How the guides are prepared
+
+The guides group related questions by task. The repository excludes PDFs, page images, raw OCR, transcriptions and private search indexes. For repairs, check the complete procedure, safety warnings and illustrations in the publication that matches your car.
+
+For this release, two independent AI reviewers checked each draft against the cited pages without seeing each other's findings. They compared the wording with the originals, including diagrams, units, model differences, conditions and warnings. Revised passages went through a fresh independent check. These checks can still miss errors. They do not constitute professional inspection or certification.
+
+When two pages disagree, the guide identifies the conflict so you can check it. See the [1990 spare tire listings](skills/miata-manual/references/1990/wheels-and-steering.md) or the [1999 EVAP code references](skills/miata-manual/references/1999/trouble-codes.md).
+
+If you spot an error, [open an issue](https://github.com/christopherarter/miata-maintenance-skill/issues) with the guide, heading, vehicle details, publication number, page and proposed correction. Please leave copyrighted scans and personal information out of the report.
 
 ## Community information, copyright and safety
 
