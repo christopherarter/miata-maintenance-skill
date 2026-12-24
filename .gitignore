@@ -7,6 +7,12 @@
 *.tiff
 *.zip
 manuals-markdown/
+miata-manual-private/
+*.webp
+*.tif
+*.bmp
+*.gif
+*.ocr
 sources/
 .manual-data/
 *.lancedb/

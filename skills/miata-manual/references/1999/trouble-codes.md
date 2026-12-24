@@ -31,7 +31,7 @@ P1102 and P1103 involve disagreement between readings. P1102 means airflow looks
 
 - P0452 and P0453 flag low and high evaporative system pressure sensor inputs, respectively. P0455 flags a leak. P1450 identifies an EVAP system malfunction. P0443 concerns the purge valve circuit, P0446 the vent control and P1449 an open or short in the canister drain cut valve circuit (PDF pp. 42–44, 112).
 - **Check the printed code carefully.** The summary on PDF p. 42 prints P0422 for an evaporative leak check. The detailed leak-check chart on PDF p. 85 (printed 01-01A-58) is labeled P0442. Confirm the code on the reader and applicable service information before selecting a test. Do not assume the codes are interchangeable.
-- P0461 flags fuel level sensor range or performance. P0462 and P0463 indicate low and high circuit inputs (PDF p. 43).
+- P0461 concerns fuel level sensor range or performance. **The book reverses the other two labels.** PDF p. 43 lists P0462 as low and P0463 as high, but the charts and detection criteria on pp. 96–97 (printed 01-01A-69 and 01-01A-70) give the opposite order. Confirm the observed code and applicable service information before using either chart.
 
 ## Idle, power steering and EGR
 

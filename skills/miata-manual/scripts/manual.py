@@ -1,4 +1,4 @@
-"""Search the bundled Miata guides, a local PDF or a prepared manual library."""
+"""Read an offline manual, search the community guides or check a local PDF."""
 
 import argparse
 import os
@@ -161,6 +161,23 @@ def main():
     search.add_argument("pdf", type=Path)
     search.add_argument("phrase")
     commands.add_parser("index", help="Print the local or bundled Markdown index path")
+    commands.add_parser("books", help="List private book IDs and the offline reader")
+    chart = commands.add_parser("chart", help="Locate 1999 diagnostic chart starts")
+    chart.add_argument("code", help="Powertrain code, e.g. P0705")
+    page = commands.add_parser("page", help="Open a file-page or printed-page locator")
+    page.add_argument("book", help="ID from books")
+    page.add_argument(
+        "reference", help="File number or section label, e.g. 204 or 01-10-6"
+    )
+    lookup = commands.add_parser(
+        "lookup", help="Rank pages in the full private library"
+    )
+    lookup.add_argument("keywords")
+    lookup.add_argument("--book", help="Restrict to one book ID")
+    lookup.add_argument("--limit", type=int, default=5)
+    commands.add_parser(
+        "verify", help="Check a private library against its original build"
+    )
     hybrid = commands.add_parser("hybrid", help="Search the prepared local index")
     hybrid.add_argument("question")
     hybrid.add_argument("--year", type=int)
@@ -178,6 +195,26 @@ def main():
         root = library_root(required=False)
         directory = root / "manuals-markdown" if root else REFERENCES
         print(directory / "README.md")
+    elif args.command in {"books", "page", "lookup", "verify", "chart"}:
+        import books
+
+        root = library_root(required=False)
+        directory = root / books.DATA if root else None
+        if args.command == "chart":
+            return books.chart_lookup(args.code, directory)
+        if args.command == "page" and (
+            not directory or not (directory / books.CATALOG).is_file()
+        ):
+            return books.public_page(args.book, args.reference)
+        if not root:
+            raise SystemExit(
+                "No private library. See references/offline.md for setup "
+                "or use find for community guides."
+            )
+        try:
+            books.run(args, root, keywords)
+        except (OSError, KeyError, TypeError, ValueError) as error:
+            raise SystemExit(f"Cannot read the private library: {error}")
     else:
         run_hybrid(args)
 

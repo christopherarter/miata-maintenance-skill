@@ -1,5 +1,9 @@
 # Miata topic index
 
+For complete pages, follow [offline library setup](offline.md). If a private library is already present, open `manuals-markdown/README.md` from the skill folder. Each matching book's **By job** index connects these topics to the numbered source pages.
+
+Jump to an edition map for [1990 workshop and appendices](pages-1990.md), [1999 workshop](pages-1999.md), [2000 wiring](pages-2000.md) or [2004 operation and maintenance](pages-2004.md).
+
 Choose the **model year, market and equipment** first. These links open stand-alone Markdown guides. Within a guide, find the job or symptom and read the whole section, including qualifications and safety warnings. Each section gives page references for checking the original. The [source guide](sources.md) maps additional topics to the manuals and explains how to count pages.
 
 For an estimate that includes a flush or other add-on, start with [service offers and bulletin history](maintenance/service-offers.md). Check the listed years before applying a bulletin.
@@ -33,6 +37,7 @@ For an estimate that includes a flush or other add-on, start with [service offer
 | [Engine mechanical](1999/engine-mechanical.md) | Crank pulley torque, belts, valve clearance, spark plugs, compression |
 | [Oil and cooling](1999/oil-and-cooling.md) | Capacities, filter, drain plug, thermostat, water pump, pressure tests |
 | [Trouble codes](1999/trouble-codes.md) | OBD-II code groups, sensor signals and conflicting entries |
+| [Diagnostic chart finder](1999/code-index.md) | First test page for each indexed powertrain chart, gearbox variants and conflicting labels |
 | [Engine diagnostics](1999/engine-diagnostics.md) | Drive cycles, individual fault codes, sensor checks and idle |
 | [Fuel and emissions](1999/fuel-and-emissions.md) | Leaks, pressure dampers, purge, EGR and PCV |
 | [Manual transmission and clutch](1999/manual-transmission.md) | Gear oil, plugs, pedal, bleeding, flywheel and disc wear |

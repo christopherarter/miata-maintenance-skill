@@ -1,5 +1,7 @@
 # Finding the right MX-5 manual
 
+For page-by-page access, [build a private offline library](offline.md). Read the [1990 workshop and appendices](pages-1990.md), [1999 workshop](pages-1999.md), [2000 wiring](pages-2000.md) and [2004 owner's manual](pages-2004.md) maps for detailed ranges. A range is a starting point. Follow the entire procedure and its references in the publication that applies to the car.
+
 ## Where to look
 
 | Question | Starting point |

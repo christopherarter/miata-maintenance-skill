@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MX-5 manuals · Private library</title>
+<style>
+:root { color-scheme: light; --ink:#202a2e; --dim:#546167; --rule:#d9dcd9; --accent:#a63722; --light:#f8f8f4; --mono:ui-monospace,Consolas,monospace }
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body { margin:0; color:var(--ink); background:var(--light); font:15px/1.43 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; height:100vh; height:100dvh; display:grid; grid-template-rows:auto 1fr auto }
+button,input,select,a { color:inherit; font:inherit }
+a { text-underline-offset:3px }
+button,select,input,.action { border:1px solid #c8cecc; background:white; border-radius:5px; padding:7px 10px; min-width:0; min-height:36px }
+button,select,.action { cursor:pointer; font-weight:550 }
+button:hover:not(:disabled),.action:hover { background:#ebeeeb }
+button:disabled { opacity:.4; cursor:default }
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible { outline:3px solid #13717c; outline-offset:1px }
+header { display:flex; align-items:center; gap:16px; padding:15px 24px; background:#1f2b30; color:white }
+.brand { font-size:20px; letter-spacing:-.6px; font-weight:600; white-space:nowrap }
+.brand b { letter-spacing:-1.2px; font-size:23px; font-style:italic; margin-right:6px }
+mark { background:none; color:#fc8264; padding-right:3px; font-weight:bold; font-style:italic }
+header .count { color:#d8e2e2; font:13px var(--mono); margin-left:auto }
+.kicker { color:var(--dim); font:600 11px/1.4 var(--mono); letter-spacing:1.2px; text-transform:uppercase }
+header .kicker { color:#f1d7cf; border-left:1px solid #677478; padding-left:16px }
+main { display:grid; grid-template-columns:clamp(294px,26vw,388px) minmax(0,1fr); min-height:0 }
+aside { display:flex; flex-direction:column; min-height:0; border-right:1px solid #c6cbc9; background:white }
+.controls { padding:19px 18px 14px; display:grid; gap:10px }
+select { width:100%; text-overflow:ellipsis }
+#search { width:100%; font-size:16px; padding:10px 12px }
+#status { margin:2px 0 0; overflow-wrap:anywhere; letter-spacing:.7px }
+nav { overflow-y:auto; overscroll-behavior:contain; flex:1; border-top:1px solid var(--rule) }
+nav a { padding:13px 16px; display:grid; gap:4px; text-decoration:none; border-bottom:1px solid #e5e7e6; border-left:4px solid transparent; font-size:14px; overflow-wrap:anywhere }
+nav a:hover { background:#f5f5f1 }
+nav a[aria-current] { border-left-color:var(--accent); background:#faf0ec }
+nav .meta { font:600 12px var(--mono); color:var(--accent) }
+nav a span:last-child { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden }
+.message { padding:0 18px; color:var(--dim) }
+#content { min-width:0; min-height:0; display:flex; flex-direction:column }
+.top { display:flex; gap:16px; padding:16px 22px 12px; align-items:center; justify-content:space-between }
+#title { color:var(--accent); letter-spacing:.65px; overflow-wrap:anywhere }
+h1 { font-size:clamp(17px,1.55vw,23px); line-height:1.22; letter-spacing:-.4px; margin:5px 0 0; overflow-wrap:anywhere }
+#tools,.group,.pager { display:flex; align-items:center; gap:6px }
+#tools { justify-content:space-between; flex-wrap:wrap; padding:0 22px 14px; gap:8px; font-size:14px }
+.pager button, #plus, #minus { min-width:36px; font-size:18px; line-height:20px; padding:6px }
+#count { color:var(--dim); margin-right:4px; font:13px var(--mono) }
+#number { text-align:center; width:80px; font:14px var(--mono) }
+#fit { min-width:62px }
+#view[aria-pressed=true] { background:var(--ink); color:white }
+.action { display:inline-flex; align-items:center; text-decoration:none; font-size:14px }
+#notice { background:#f9edd7; color:#6d3f09; padding:8px 22px; font-size:14px }
+#stage { background:#dfe2df; padding:20px; flex:1; min-height:0; overflow:auto; border-top:1px solid #c6cbc9 }
+#paper { width:100%; max-width:1000px; margin:0 auto; background:white; position:relative; overflow:hidden; box-shadow:0 2px 5px #0a1d2817,0 12px 28px #0a1d2810 }
+#page { display:block; width:100%; height:auto }
+.sideways #page { position:absolute; left:50%; top:50% }
+#rotate { font-size:18px; line-height:20px; padding:6px; min-width:36px }
+pre { margin:0; padding:24px; font:14px/1.6 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere }
+footer { display:flex; padding:9px 22px; justify-content:space-between; gap:20px; font-size:12px; color:#47575b; border-top:1px solid #c6cbc9 }
+#menu,#close { display:none }
+#problem { color:var(--accent); padding:16px; margin:0 }
+@media(max-width:950px) {
+  main { grid-template-columns:280px minmax(0,1fr) }
+  #tools { padding:0 14px 10px }
+  .top { padding:12px 14px }
+  #stage { padding:12px }
+  #shortcuts { display:none }
+}
+@media(max-width:760px) {
+  main { grid-template-columns:100%; position:relative }
+  #menu,#close { display:block }
+  #menu { color:white; background:#344449; border-color:#627478; font-size:14px }
+  #close { margin:10px 14px }
+  header { padding:10px 14px; gap:12px }
+  header .kicker { display:none }
+  header .count { font-size:11px }
+  .brand,.brand b { font-size:18px }
+  aside { position:absolute; inset:0; z-index:2; display:none; border:none }
+  aside.open { display:flex }
+  .controls { padding:12px 15px }
+  #stage { padding:8px }
+  .top { padding:10px 12px }
+  #tools { padding:0 12px 10px }
+  footer { padding:6px 12px }
+  #number { font-size:16px; width:88px }
+  pre { padding:12px }
+}
+@media(max-width:470px) {
+  header .count { display:none }
+  #menu { margin-left:auto; order:2 }
+  #tools { display:grid; grid-template-columns:1fr auto }
+  .pager { grid-column:1 / -1 }
+  #tools .group { gap:4px }
+  #tools .group:last-child { justify-content:end }
+  #tools .action,#view { font-size:13px; padding:6px }
+  .kicker { font-size:10px }
+  h1 { font-size:16px }
+}
+@media(max-width:360px) {
+  #tools { padding-inline:8px; gap:4px }
+  #fit { min-width:46px; padding-inline:4px }
+  #tools .group { gap:2px }
+  #tools .action,#view { padding-inline:4px }
+  #rotate,#plus,#minus { min-width:30px }
+}
+@media print {
+  header,aside,#tools,footer { display:none }
+  main,body,#content,#stage { display:block; height:auto; overflow:visible }
+  #stage { padding:0; border:none }
+  #paper { width:100%!important; box-shadow:none }
+  #page { max-height:85vh; object-fit:contain }
+}
+</style>
+</head>
+<body>
+<header>
+  <button id="menu" aria-controls="sidebar" aria-expanded="false">Browse</button>
+  <div class="brand"><mark>//</mark> <b>MX-5</b> Manuals</div>
+  <span class="kicker">Private library</span>
+  <span class="count" id="total"></span>
+</header>
+<main>
+  <aside id="sidebar" aria-label="Library">
+    <div class="controls">
+      <label for="book" class="kicker">Publication</label>
+      <select id="book"></select>
+      <input id="search" type="search" placeholder="Search this book" aria-label="Search this book" autocomplete="off">
+      <div class="kicker" id="status" role="status"></div>
+    </div>
+    <nav aria-label="Page ranges and results" id="list"></nav>
+    <button id="close">Back to page</button>
+  </aside>
+  <section id="content" aria-label="Manual">
+    <div class="top">
+      <div aria-live="polite"><div id="title" class="kicker"></div><h1 id="section">Offline reader</h1></div>
+    </div>
+    <div id="tools">
+      <div class="pager">
+        <button id="prev" aria-label="Previous page" title="Previous page">←</button>
+        <input id="number" aria-label="File page or printed locator" title="Enter a file page or locator, then press Enter" autocomplete="off">
+        <span id="count"></span>
+        <button id="next" aria-label="Next page" title="Next page">→</button>
+      </div>
+      <div class="group" id="zoom">
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="fit" title="Fit to width">Fit</button>
+        <button id="plus" aria-label="Zoom in">+</button>
+        <button id="rotate" aria-label="Rotate clockwise" title="Rotate clockwise">↻</button>
+      </div>
+      <div class="group">
+        <button id="view" aria-pressed="false">Text</button>
+        <a id="imageLink" class="action" target="_blank" rel="noopener">Image ↗</a>
+        <a id="mdLink" class="action" title="Open Markdown page">MD</a>
+      </div>
+    </div>
+    <div id="notice" role="status" hidden></div>
+    <div id="stage" tabindex="0" aria-label="Current page">
+      <div id="paper">
+        <img id="page" alt="">
+        <p id="problem" role="alert" hidden>The page image could not be opened. Check that the whole library was extracted.</p>
+        <pre id="text" hidden></pre>
+        <noscript><p>Use the <a href="README.md">Markdown library</a> to browse without JavaScript.</p></noscript>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Use the image to check every value and warning. OCR and AI can be wrong. All rights remain with their owners.</span>
+  <span id="shortcuts">← → Page &nbsp; / Search &nbsp; Enter to jump</span>
+</footer>
+<script type="application/json" id="data"><!-- LIBRARY_DATA --></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+if ($("data").textContent.trim().startsWith("<")) {
+  // This is the distributable template. Only a private build contains book data.
+  $("sidebar").hidden = true;
+  $("menu").hidden = true;
+  $("tools").hidden = true;
+  $("shortcuts").hidden = true;
+  $("content").style.gridColumn = "1 / -1";
+  $("section").textContent = "Build a private library to open your manuals";
+  const message = document.createElement("p");
+  message.className = "message";
+  message.textContent = "This template ships without factory pages. Open reader.html inside the generated manuals-markdown folder. ";
+  const help = document.createElement("a");
+  help.href = "../references/offline.md";
+  help.textContent = "Read the setup guide";
+  message.append(help);
+  $("stage").replaceChildren(message);
+} else {
+  startReader(JSON.parse($("data").textContent));
+}
+
+function startReader({books, texts}) {
+$("data").remove();
+const ids = Object.keys(books);
+let book = "", page = 1, scale = 1, turns = 0, showingText = false, timer;
+let ranges = [], searchIndex = null;
+const total = ids.reduce((n, k) => n + books[k].pages.length, 0);
+$("total").textContent = total.toLocaleString("en-US") + " pages · " + ids.length + (ids.length === 1 ? " book" : " books");
+for (const key of ids) {
+  const choice = new Option(books[key].title, key);
+  $("book").add(choice);
+}
+
+function toggleMenu(open) {
+  $("sidebar").classList.toggle("open", open);
+  $("menu").setAttribute("aria-expanded", String(open));
+  if (open) $("search").focus();
+}
+
+function navigate(key, number) {
+  if (!ids.includes(key) || !Number.isInteger(number) || number < 1 || number > books[key].pages.length) return;
+  const hash = "#" + key + "/" + number;
+  if (location.hash !== hash) location.hash = hash;
+  else render();
+}
+
+function selectPage() {
+  const input = $("number");
+  const term = input.value.trim().toUpperCase().replace(/[–—]/g,"-");
+  const n = /^\d+$/.test(term) ? Number(term)
+    : books[book].pages.findIndex(p => p.label && p.label === term) + 1;
+  if (!n || n > books[book].pages.length) {
+    input.setCustomValidity("Check the file number or locator in this book.");
+    input.reportValidity();
+    return;
+  }
+  navigate(book,n);
+  input.blur();
+}
+
+function normalize(value) {
+  return (" " + value.toLowerCase()
+    .replace(/\b(?:gas|fuel)[ -](?:filler[ -])?(?:door|lid)\b/g,"fuel filler lid")
+    .replace(/\bair[ -]?bags?\b/g, "airbag")
+    .replace(/\b(?:wheel[ -])?lug(?:[ -]?nuts?)?\b/g, "wheel nut")
+    .replace(/\b(wheel|nut|belt|light|bolt|plug|switch|lamp|sensor|filter|brake|pad|fuse|tire|door)s\b/g,"$1")
+    .replace(/\bcrankshaft\b/g,"crank")
+    .replace(/\b(?:a\/c|air[ -]conditioning)\b/g,"ac")
+    .replace(/[^a-z0-9]+/g," ").trim() + " ");
+}
+
+function find(query) {
+  const pages = books[book].pages;
+  const starts = books[book].charts?.[query.trim().toUpperCase()] || [];
+  if (!searchIndex) {
+    searchIndex = pages.map((p,i) => ({
+      text: normalize(texts[book][i]), heading: normalize(p.heading),
+      topic: normalize(p.section), jobs: normalize((p.jobs || []).join(" "))
+    }));
+  }
+  const phrase = normalize(query);
+  const words = phrase.trim().split(" ").filter(Boolean);
+  const results = starts.map(({number, topic}) => ({
+    first:number, last:number, topic, score:1000, chart:true
+  }));
+  if (!words.length) return results;
+  searchIndex.forEach((p,i) => {
+    if (starts.some(row => row.number === i+1)) return;
+    const body = p.text, heading = p.heading, topic = p.topic;
+    let score = 0;
+    for (const word of words) {
+      const token = " " + word + " ";
+      if (p.jobs.includes(token)) score += 4;
+      if (heading.includes(token)) score += 6;
+      else if (body.includes(token)) score += 4;
+      else if (topic.includes(token) || p.jobs.includes(token)) score += 1;
+      else return;
+    }
+    if (body.includes(phrase)) score += 6;
+    results.push({first:i+1, last:i+1, topic:pages[i].section, score});
+  });
+  return results.sort((a,b) => b.score - a.score || a.first - b.first);
+}
+
+function showList() {
+  const query = $("search").value.trim();
+  const items = query ? find(query) : ranges;
+  $("status").textContent = query ? items.length + " results · " + book : "Contents · " + items.length + " sections";
+  const fragment = document.createDocumentFragment();
+  if (!items.length) {
+    const tip = document.createElement("p");
+    tip.className = "message";
+    tip.textContent = "Try a shorter term, switch books or clear the search to browse drawings. Scans may lack text.";
+    fragment.append(tip);
+  }
+  for (const {first,last,topic,chart} of items) {
+    const link = document.createElement("a");
+    link.href = "#" + book + "/" + first;
+    const label = books[book].pages[first-1].label;
+    const meta = document.createElement("span");
+    meta.className = "meta";
+    meta.textContent = (first === last ? "P. " + first : "PP. " + first + "–" + last) + (label ? "  /  " + label : "");
+    const line = document.createElement("span");
+    line.textContent = topic;
+    if (chart) {
+      line.textContent = "Chart · " + topic;
+    } else if (query) {
+      const body = texts[book][first - 1].replace(/(?:&#124;|[|#])/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
+      const index = body.toLowerCase().indexOf(query.toLowerCase());
+      const start = Math.max(0, index - 36);
+      line.textContent = index < 0 ? books[book].pages[first-1].heading : (start ? "… " : "") + body.slice(start,start+140);
+    }
+    link.append(meta,line);
+    link.dataset.first = first;
+    link.dataset.last = last;
+    link.addEventListener("click", () => toggleMenu(false));
+    fragment.append(link);
+  }
+  $("list").replaceChildren(fragment);
+  $("list").scrollTop = 0;
+  highlight(!query);
+}
+
+function highlight(scroll) {
+  for (const item of $("list").querySelectorAll("a")) {
+    if (page >= Number(item.dataset.first) && page <= Number(item.dataset.last)) {
+      item.setAttribute("aria-current","page");
+      if (scroll) item.scrollIntoView({block:"nearest"});
+    } else item.removeAttribute("aria-current");
+  }
+}
+
+function resize(amount) {
+  scale = Math.max(0.5, Math.min(4, amount));
+  $("paper").style.width = showingText ? "100%" : scale * 100 + "%";
+  $("paper").style.maxWidth = showingText ? "1000px" : scale * 1000 + "px";
+  $("fit").textContent = scale === 1 ? "Fit" : Math.round(100 * scale) + "%";
+  $("minus").disabled = scale === 0.5;
+  $("plus").disabled = scale === 4;
+}
+
+function orient() {
+  const sheet = $("paper"), scan = $("page");
+  const sideways = !showingText && turns % 2 && scan.naturalWidth > 0;
+  const ratio = scan.naturalWidth / scan.naturalHeight;
+  sheet.classList.toggle("sideways", Boolean(sideways));
+  sheet.style.aspectRatio = sideways ? String(1/ratio) : "";
+  scan.style.width = sideways ? String(ratio*100) + "%" : "";
+  scan.style.transform = (sideways ? "translate(-50%,-50%) " : "") + "rotate(" + 90*turns + "deg)";
+}
+
+function viewText(active) {
+  showingText = active;
+  $("text").hidden = !active;
+  $("page").hidden = active;
+  $("view").setAttribute("aria-pressed", String(active));
+  $("zoom").hidden = active;
+  orient();
+  $("stage").scrollTo(0,0);
+  resize(scale);
+}
+
+function render() {
+  let [key, value] = location.hash.slice(1).split("/");
+  const n = Number(value);
+  if (!ids.includes(key) || !Number.isInteger(n) || n < 1 || n > books[key].pages.length) {
+    navigate(ids[0],1);
+    return;
+  }
+  const changed = key !== book;
+  page = n;
+  book = key;
+  const record = books[book];
+  const current = record.pages[n-1];
+  if (changed) {
+    $("book").value = book;
+    $("search").value = "";
+    searchIndex = null;
+    ranges = [];
+    record.pages.forEach((row,i) => {
+      const last = ranges[ranges.length - 1];
+      if (last && last.topic === row.section) last.last = i+1;
+      else ranges.push({first:i+1,last:i+1,topic:row.section});
+    });
+    showList();
+    resize(1);
+    turns = 0;
+  } else highlight(true);
+  document.title = record.title + " · p. " + n;
+  $("title").textContent = record.title + (current.label ? "  /  Locator " + current.label : "");
+  $("section").textContent = current.section;
+  $("number").value = n;
+  $("number").setCustomValidity("");
+  $("count").textContent = "/ " + record.pages.length;
+  $("prev").disabled = page === 1;
+  $("next").disabled = page === record.pages.length;
+  $("problem").hidden = true;
+  const stem = String(n).padStart(4,"0");
+  $("page").src = book + "/images/" + stem + ".png";
+  orient();
+  $("page").alt = record.title + ", file page " + page;
+  $("imageLink").href = $("page").src;
+  $("mdLink").href = book + "/pages/" + stem + ".md";
+  $("text").textContent = texts[book][page-1].trim() || "Image only. No searchable text was available.";
+  const messages = [];
+  if (book === "1990" && n >= 811 && n <= 896) messages.push("Undated wiring insert. Check equipment, market and gaps in the printed sequence.");
+  if (book === "1990" && n >= 897) messages.push("Historical US parts catalog. Confirm production fit and supersessions.");
+  if (book === "1999" && [42,85,426].includes(n)) messages.push("P0422 and P0442 differ between the index and the EVAP chart. Compare pages 42, 85 and 426.");
+  if (book === "1999" && [43,96,97,427].includes(n)) messages.push("Conflicting P0462 and P0463 high/low labels. Compare pages 43, 96 and 97 before selecting a test.");
+  if (book === "1999" && [101,429].includes(n)) messages.push("P0705 depends on the gearbox. See page 101 for manual and 429 for automatic.");
+  if (book === "1999" && n === 109) messages.push("Step 2 lists P0500 on one side and P0504 on the other. Check the applicable correction.");
+  if (book === "tsb-2018") messages.push("Superseded bulletin. Check current guidance and model-year coverage.");
+  if (book.startsWith("pdf-")) messages.push("Unmatched edition. Use this copy’s own contents and printed numbers.");
+  if (showingText) messages.push("Search text may omit warnings, scramble columns or change digits. Read the image before acting.");
+  $("notice").textContent = messages.join(" ");
+  $("notice").hidden = !messages.length;
+  $("stage").scrollTo(0,0);
+}
+
+$("menu").onclick = () => toggleMenu(!$("sidebar").classList.contains("open"));
+$("close").onclick = () => toggleMenu(false);
+$("prev").onclick = () => navigate(book,page-1);
+$("next").onclick = () => navigate(book,page+1);
+$("number").oninput = () => $("number").setCustomValidity("");
+$("number").onfocus = () => $("number").select();
+$("number").onkeydown = e => { if (e.key === "Enter") selectPage(); };
+$("minus").onclick = () => resize(scale-0.25);
+$("plus").onclick = () => resize(scale+0.25);
+$("fit").onclick = () => resize(1);
+$("rotate").onclick = () => { turns = (turns + 1) % 4; orient(); $("stage").scrollTo(0,0); };
+$("view").onclick = () => { viewText(!showingText); render(); };
+$("book").onchange = e => navigate(e.target.value,1);
+$("search").oninput = () => { clearTimeout(timer); timer = setTimeout(showList,120); };
+$("search").onkeydown = e => {
+  if (e.key === "Enter") {
+    clearTimeout(timer);
+    showList();
+    const result = $("list").querySelector("a");
+    if (result) { result.click(); $("search").blur(); }
+  }
+};
+$("page").onerror = () => { $("problem").hidden = false; };
+$("page").onload = orient;
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "Escape") {
+    toggleMenu(false);
+    $("number").value = page;
+    $("number").setCustomValidity("");
+    return;
+  }
+  if (["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName)) return;
+  if (e.key === "ArrowLeft") navigate(book,page-1);
+  if (e.key === "ArrowRight") navigate(book,page+1);
+  if (e.key === "/") { e.preventDefault(); toggleMenu(true); $("search").select(); }
+});
+window.addEventListener("hashchange", render);
+render();
+}
+</script>
+</body>
+</html>
